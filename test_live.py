@@ -41,17 +41,10 @@ async def main():
             print("Connected. Sending prompt...")
             prompt = "বাংলায় বলুন: হ্যালো, আপনি কেমন আছেন?"
 
-            # Primary way: client content with explicit turn control
             await session.send_client_content(
                 turns={"role": "user", "parts": [{"text": prompt}]},
                 turn_complete=True,
             )
-
-            # Fallback: some Live backends only react to realtime text input
-            try:
-                await session.send_realtime_input(text=prompt)
-            except Exception as e:
-                print("Note: send_realtime_input(text=...) not accepted:", e)
 
             async def wait_for_audio():
                 turn = session.receive()
